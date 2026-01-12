@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños! - Tu Regalo Gamer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-gamepad"></i> ¡FELICES 21 AÑOS!</h1>
+            <div class="subtitle">Un regalo especial para un verdadero gamer e Ingeniero</div>
+        </header>
+        
+        <main class="main-content">
+            <div class="message-container">
+                <div class="message">
+                    <p>Hola mi amor...</p>
+                    <p>José Nicolás Ramos Cabarcas</p>
+                    <p>Hoy celebramos tus 21 años, una edad llena de oportunidades y sueños por conquistar.</p>
+                    <p class="highlight">Que Dios siempre te lleve de su mano en busca de tus sueños.</p>
+                    <p>Aquí está mi corazón para ti...</p>
+                    <p class="signature">Te amo.</p>
+                </div>
+            </div>
+            
+            <div class="gift-section">
+                <h2><i class="fas fa-gift"></i> Tu regalo especial</h2>
+                <p class="instruction">Haz clic en el regalo para descubrir lo que hay dentro</p>
+                
+                <div class="gift-box" id="gift-box">
+                    <div class="ribbon">
+                        <div class="ribbon-knot"></div>
+                        <div class="ribbon-loop left"></div>
+                        <div class="ribbon-loop right"></div>
+                    </div>
+                    <div class="gift-lid"></div>
+                    <div class="gift-body">
+                        <div class="gift-pattern"></div>
+                    </div>
+                    <div class="click-hint">
+                        <i class="fas fa-mouse-pointer"></i> ¡Haz clic para abrir!
+                    </div>
+                </div>
+                
+                <div class="gamer-elements">
+                    <div class="element">
+                        <i class="fas fa-keyboard"></i>
+                        <span>Gamer Gear</span>
+                    </div>
+                    <div class="element">
+                        <i class="fas fa-trophy"></i>
+                        <span>Victorias</span>
+                    </div>
+                    <div class="element">
+                        <i class="fas fa-heart"></i>
+                        <span>Con Amor</span>
+                    </div>
+                </div>
+            </div>
+            
+        </main>
+            <!-- Nuevo: Enlace a la tercera página -->
+            <div class="extra-surprise">
+                <h3><i class="fas fa-star"></i> ¿Listo para más sorpresas?</h3>
+                <p>Hay detalles adicionales esperándote</p>
+                <a href="otros_detalles.html" class="surprise-btn">
+                    <i class="fas fa-search"></i> Descubre más detalles
+                </a>
+            </div>
+        
+        <footer class="footer">
+            <p>Creado con <i class="fas fa-heart heart-pulse"></i> para el mejor gamer </p>
+        </footer>
+    </div>
+
+    <div class="particles-container"></div>
+    
+    <script>
+        // Redirigir a la página del regalo abierto al hacer clic en la caja
+        document.getElementById('gift-box').addEventListener('click', function() {
+            // Efecto visual antes de redirigir
+            this.classList.add('opening');
+            
+            // Sonido de apertura de regalo (opcional)
+            const audio = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-unboxing-announcement-296.mp3');
+            audio.volume = 0.3;
+            audio.play().catch(e => console.log("Audio no reproducido automáticamente"));
+            
+            // Redirigir después de 1.5 segundos para ver la animación
+            setTimeout(() => {
+                window.location.href = "regalo_abierto.html";
+            }, 1500);
+        });
+        
+        // Contador regresivo simulado (siempre empieza en 2:00:00)
+        function updateCountdown() {
+            // Simular un tiempo fijo para el próximo juego
+            const hours = document.getElementById('hours');
+            const minutes = document.getElementById('minutes');
+            const seconds = document.getElementById('seconds');
+            
+            // Obtener segundos actuales
+            let sec = parseInt(seconds.textContent);
+            let min = parseInt(minutes.textContent);
+            let hr = parseInt(hours.textContent);
+            
+            // Decrementar tiempo
+            sec--;
+            if (sec < 0) {
+                sec = 59;
+                min--;
+                if (min < 0) {
+                    min = 59;
+                    hr--;
+                    if (hr < 0) {
+                        hr = 2;
+                        min = 0;
+                        sec = 0;
+                    }
+                }
+            }
+            
+            // Actualizar display
+            hours.textContent = hr.toString().padStart(2, '0');
+            minutes.textContent = min.toString().padStart(2, '0');
+            seconds.textContent = sec.toString().padStart(2, '0');
+        }
+        
+        // Iniciar el contador con valores iniciales
+        document.getElementById('hours').textContent = '02';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        
+        // Actualizar cada segundo
+        setInterval(updateCountdown, 1000);
+        
+        // Crear partículas flotantes
+        function createParticles() {
+            const container = document.querySelector('.particles-container');
+            const colors = ['#ff4400', '#ff6a00', '#ff0000', '#ff3300'];
+            
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.width = Math.random() * 15 + 5 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.top = Math.random() * 100 + 'vh';
+                particle.style.opacity = Math.random() * 0.5 + 0.2;
+                particle.style.animationDuration = Math.random() * 20 + 10 + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                
+                container.appendChild(particle);
+            }
+        }
+        
+        // Crear partículas cuando se carga la página
+        window.addEventListener('DOMContentLoaded', createParticles);
+    </script>
+</body>
+</html>
